@@ -41,8 +41,6 @@ options:
 │   │   ├── install-homebrew.sh*
 │   │   └── install-oh-my-zsh.sh*
 │   ├── mise/
-│   │   ├── .default-npm-packages
-│   │   ├── .default-python-packages
 │   │   └── config.toml
 │   ├── neovim/
 │   │   └── nvim/
@@ -89,6 +87,6 @@ options:
     └── zsh/
         └── .zshrc
 
-22 directories, 32 files
+22 directories, 30 files
 ```
 <!-- END TREE -->

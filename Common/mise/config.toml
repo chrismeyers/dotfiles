@@ -1,7 +1,7 @@
 [tools]
 go = "1"
-node = "24"
-python = "3"
+node = { version = "24", postinstall = "npm install -g neovim pnpm npm-check-updates @hubspot/cli @stripe/cli" }
+python = { version = "3", postinstall = "python -m pip install --upgrade pynvim requests" }
 
 [settings]
 experimental = true

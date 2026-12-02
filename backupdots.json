@@ -18,8 +18,6 @@
             ["/Users/chris/dotfiles/Common/vim/.vimrc", "/Users/chris/.vimrc"],
             ["/Users/chris/dotfiles/Common/vim/.gvimrc", "/Users/chris/.gvimrc"],
             ["/Users/chris/dotfiles/Common/tmux/.tmux.conf", "/Users/chris/.tmux.conf"],
-            ["/Users/chris/dotfiles/Common/mise/.default-npm-packages", "/Users/chris/.default-npm-packages"],
-            ["/Users/chris/dotfiles/Common/mise/.default-python-packages", "/Users/chris/.default-python-packages"],
 
             ["/Users/chris/dotfiles/macOS/git/.gitconfig", "/Users/chris/.config/git/config", { "createDirs": true }],
             ["/Users/chris/dotfiles/macOS/git/.gitignore_global", "/Users/chris/.config/git/ignore", { "createDirs": true }],
