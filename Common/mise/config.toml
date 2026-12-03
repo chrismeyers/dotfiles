@@ -1,8 +1,8 @@
 [tools]
 go = "1"
-node = "26"
-python = "3"
-ruby = "4"
+node = { version = "26", postinstall = "npm install -g neovim pnpm npm-check-updates" }
+python = { version = "3", postinstall = "python -m pip install --upgrade pynvim requests" }
+ruby = { version = "4", postinstall = "gem install neovim" }
 
 [settings]
 experimental = true

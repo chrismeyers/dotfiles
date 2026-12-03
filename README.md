@@ -42,9 +42,6 @@ options:
 │   │   ├── install-mise.sh*
 │   │   └── install-oh-my-zsh.sh*
 │   ├── mise/
-│   │   ├── .default-gems
-│   │   ├── .default-npm-packages
-│   │   ├── .default-python-packages
 │   │   └── config.toml
 │   ├── neovim/
 │   │   └── nvim/
@@ -116,6 +113,6 @@ options:
     └── git/
         └── .gitconfig
 
-34 directories, 47 files
+34 directories, 44 files
 ```
 <!-- END TREE -->
