@@ -80,13 +80,15 @@ options:
     │   │   └── alacritty.yml
     │   ├── ghostty/
     │   │   └── config
-    │   └── iterm2/
-    │       └── default/
-    │           ├── com.googlecode.iterm2.plist
-    │           └── iterm2_default.itermcolors
+    │   ├── iterm2/
+    │   │   └── default/
+    │   │       ├── com.googlecode.iterm2.plist
+    │   │       └── iterm2_default.itermcolors
+    │   └── rex/
+    │       └── init.lua
     └── zsh/
         └── .zshrc
 
-22 directories, 30 files
+23 directories, 31 files
 ```
 <!-- END TREE -->
