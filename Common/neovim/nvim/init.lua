@@ -55,6 +55,8 @@ vim.api.nvim_create_autocmd("BufRead", {
         if
           ft ~= "gitcommit"
           and ft ~= "gitrebase"
+          and ft ~= "xxd"
+          and not vim.wo.diff
           and last_known_line > 1
           and last_known_line <= vim.api.nvim_buf_line_count(opts.buf)
         then
@@ -96,7 +98,13 @@ vim.o.mouse = "a"
 -- Diagnostics
 vim.diagnostic.config({
   float = {
-    source = "always",
+    source = true,
+  },
+  -- Show the float when jumping with [d and ]d
+  jump = {
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+    end,
   },
 })
 
@@ -140,52 +148,6 @@ vim.api.nvim_create_user_command("PackList", function()
   end)
   vim.notify(vim.trim(formatted))
 end, { desc = "List plugins installed with vim.pack" })
-
-vim.api.nvim_create_user_command("PackUpdate", function(opts)
-  if vim.tbl_isempty(opts.fargs) then
-    vim.pack.update()
-  else
-    vim.pack.update(opts.fargs)
-  end
-end, {
-  desc = "Update plugins installed with vim.pack",
-  nargs = "*",
-  complete = function(arg_lead)
-    return vim
-      .iter(vim.pack.get())
-      :filter(function(plugin)
-        return plugin.spec.name:find(arg_lead, 1, true) == 1
-      end)
-      :map(function(plugin)
-        return plugin.spec.name
-      end)
-      :totable()
-  end,
-})
-
-vim.api.nvim_create_user_command("PackSync", function()
-  vim.pack.update(nil, { target = "lockfile" })
-end, {
-  desc = "Sync plugins installed with vim.pack to nvim-pack-lock.json",
-})
-
-vim.api.nvim_create_user_command("PackDelete", function(opts)
-  vim.pack.del(opts.fargs)
-end, {
-  desc = "Delete plugins installed with vim.pack",
-  nargs = "+",
-  complete = function(arg_lead)
-    return vim
-      .iter(vim.pack.get())
-      :filter(function(plugin)
-        return plugin.spec.name:find(arg_lead, 1, true) == 1
-      end)
-      :map(function(plugin)
-        return plugin.spec.name
-      end)
-      :totable()
-  end,
-})
 
 vim.api.nvim_create_autocmd("PackChanged", {
   callback = function(ev)
@@ -367,7 +329,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
       })
     end, { desc = "[S]earch [N]eovim files" })
 
-    vim.keymap.set("n", "grr", fzf.lsp_incoming_calls, { desc = "Find references" })
+    vim.keymap.set("n", "grr", fzf.lsp_references, { desc = "Find references" })
     vim.keymap.set("n", "grd", fzf.lsp_definitions, { desc = "Go to definition" })
     vim.keymap.set("n", "grD", fzf.lsp_declarations, { desc = "Go to declaration" })
     vim.keymap.set("n", "gri", fzf.lsp_implementations, { desc = "Go to implementation" })
@@ -518,12 +480,6 @@ vim.lsp.log.set_level(vim.log.levels.OFF)
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Open Diagnostic Float" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open Diagnostic List" })
 vim.keymap.set("n", "<leader>.", vim.lsp.buf.code_action, { desc = "LSP Code Action" })
-vim.keymap.set("n", "[d", function()
-  vim.diagnostic.jump({ count = -1, float = true })
-end, { desc = "Go to previous diagnostic" })
-vim.keymap.set("n", "]d", function()
-  vim.diagnostic.jump({ count = 1, float = true })
-end, { desc = "Go to next diagnostic" })
 
 --- blink.cmp
 vim.pack.add({ { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("^1") } })
@@ -587,6 +543,8 @@ vim.api.nvim_create_autocmd({ "BufWinEnter", "BufWritePost", "BufReadPost", "Ins
 })
 
 --- oil.nvim
+-- Disable the built-in directory browser (Neovim 0.13+) so oil opens directories
+vim.g.loaded_nvim_dir_plugin = 1
 vim.pack.add({ "https://github.com/stevearc/oil.nvim" })
 require("oil").setup({
   columns = { "permissions", "size", "mtime", "icon" },
